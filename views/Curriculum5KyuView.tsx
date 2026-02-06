@@ -1,290 +1,262 @@
 import React from 'react';
-import { Download, Play } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
 import { MarqueeText } from '../components/MarqueeText';
 
-const VIDEO_PLACEHOLDER = "https://www.youtube.com/embed/0glU6Qu06kU";
-
-// Hjelpekomponent for bakgrunnsguidene med mulighet for å velge antall midtlinjer
-const GridGuides = ({ singleMiddle = false }: { singleMiddle?: boolean }) => (
-  <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-0">
-    <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 flex justify-between">
-      <div className="w-px h-full bg-white"></div>
-      {singleMiddle ? (
-        <div className="hidden lg:block w-px h-full bg-white mx-auto absolute left-1/2 -translate-x-1/2"></div>
-      ) : (
-        <>
-          <div className="hidden lg:block w-px h-full bg-white"></div>
-          <div className="hidden lg:block w-px h-full bg-white"></div>
-        </>
-      )}
-      <div className="w-px h-full bg-white"></div>
-    </div>
-  </div>
-);
-
-interface VideoGridProps {
-  count: number;
-  startId?: number;
-  noTopBorder?: boolean;
-}
-
-const VideoGrid: React.FC<VideoGridProps> = ({ count, startId = 1, noTopBorder = false }) => {
-  const items = Array.from({ length: count });
-  const remainder = count % 3;
-  const placeholderCount = remainder === 0 ? 0 : 3 - remainder;
-  const placeholders = Array.from({ length: placeholderCount });
-
+// Hjelpekomponent for de karakteristiske bakgrunnslinjene
+const PageSectionGuides = ({ opacity = "opacity-[0.05]", showMiddle = false }: { opacity?: string, showMiddle?: boolean }) => {
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-white/10 relative z-10 ${noTopBorder ? '' : 'border-t'}`}>
-      {items.map((_, i) => (
-        <div key={i} className="group relative bg-transparent border-r border-b border-white/10 flex flex-col h-full transition-all duration-500">
-          <div className="p-8 md:p-10 flex flex-col flex-grow">
-            <div className="relative aspect-video bg-black border border-white/5 overflow-hidden mb-6">
-              <iframe 
-                className="absolute inset-0 w-full h-full grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
-                src={VIDEO_PLACEHOLDER}
-                title={`Teknikk video ${startId + i}`}
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              ></iframe>
-              <div className="absolute top-0 right-0 bg-jjn-orange text-white font-black text-[8px] uppercase py-2 px-4 z-20">
-                VIDEO 0{startId + i}
-              </div>
-            </div>
-            <div className="space-y-1">
-               <h4 className="text-sm font-black text-white uppercase tracking-widest group-hover:text-jjn-orange transition-colors duration-300">
-                 Demonstrasjon 0{startId + i}
-               </h4>
-               <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">Teknisk utførelse</p>
-            </div>
-          </div>
-        </div>
-      ))}
-      {placeholders.map((_, i) => (
-        <div key={`empty-${i}`} className="hidden lg:flex relative bg-transparent border-r border-b border-white/10 flex-col h-full min-h-[300px]">
-          <div className="p-10 flex flex-col items-center justify-center h-full opacity-[0.02]">
-             <Play size={40} strokeWidth={1} />
-          </div>
-        </div>
-      ))}
+    <div className={`absolute inset-0 pointer-events-none ${opacity} z-0`}>
+      <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 grid grid-cols-12 relative">
+        {/* Linje 1: Venstre ytterkant */}
+        <div className="col-span-1 border-l border-white h-full relative"></div>
+        
+        {/* Linje 2: Skillelinje (8/4 split) - vises kun hvis showMiddle er true */}
+        {showMiddle ? (
+          <div className="hidden lg:block col-span-7 border-r border-white h-full relative"></div>
+        ) : (
+          <div className="hidden lg:block col-span-7 h-full relative"></div>
+        )}
+        
+        {/* Avstandsholder */}
+        <div className="hidden lg:block lg:col-span-3 h-full relative"></div>
+        
+        {/* Linje 3: Høyre ytterkant */}
+        <div className="col-span-1 lg:col-span-1 border-r border-white h-full relative"></div>
+      </div>
     </div>
   );
 };
 
 export const Curriculum5KyuView: React.FC = () => {
   return (
-    <div className="bg-[#0c0c0c] min-h-screen text-gray-200 relative overflow-hidden">
+    <div className="bg-[#0c0c0c] min-h-screen text-gray-200 relative overflow-hidden font-sans">
       
-      <div className="relative">
-        {/* --- BAKGRUNNSLINJER FOR ULTRA-WIDE --- */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-0">
-          <div className="absolute left-8 md:left-12 inset-y-0 w-px bg-white"></div>
-          <div className="absolute right-8 md:right-12 inset-y-0 w-px bg-white"></div>
+      {/* --- HERO --- */}
+      <header className="relative pt-48 pb-20 border-b border-white/5 z-10 bg-[#0c0c0c]">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+          <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">5. KYU / 黄帯</span>
+          <h1 className="text-[8vw] 2xl:text-[120px] font-black uppercase text-white leading-none tracking-tighter animate-slide-in-bottom opacity-0 [animation-delay:200ms]">
+            PENSUM TIL <span className="text-outline">5. KYU</span>
+          </h1>
         </div>
+      </header>
 
-        {/* --- HERO --- */}
-        <header className="relative pt-48 pb-20 border-b border-white/5 z-10 bg-[#0c0c0c]">
-          {/* GridGuides fjernet herfra for å ha ren bakgrunn i overskriften */}
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">Gult Belte / 黄帯</span>
-            <h1 className="text-[8vw] 2xl:text-[120px] font-black uppercase text-white leading-none tracking-tighter whitespace-nowrap animate-slide-in-bottom opacity-0 [animation-delay:200ms]">
-              PENSUM TIL <br/><span className="text-outline">5. KYU</span>
-            </h1>
-          </div>
-        </header>
+      {/* --- TOPP-SEKSJON: Graderingskrav og forventet ferdighetsnivå --- */}
+      <section className="relative py-24 md:py-40 border-b border-white/5 bg-[#0c0c0c] animate-fade-in-up opacity-0 [animation-delay:450ms]">
+        <PageSectionGuides opacity="opacity-5" showMiddle={true} />
+        
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
+            
+            {/* Tekstfelt (8 av 12 kolonner) */}
+            <div className="lg:col-span-8 lg:pr-24 space-y-8">
+              <div className="space-y-4">
+                <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] block">01 / Intro</span>
+                <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none">
+                  Graderingskrav og forventet <br/><span className="text-outline">ferdighetsnivå</span>
+                </h2>
+              </div>
 
-        {/* --- INTRO & PDF --- */}
-        <section className="relative py-24 md:py-40 border-b border-white/5 bg-[#0c0c0c]">
-          <GridGuides singleMiddle />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center relative z-10">
-              <div className="space-y-10 py-16 lg:py-0 lg:pr-24">
-                <div>
-                  <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">00 / Reisen starter</span>
-                  <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
-                    GRADERINGS- <br/><span className="text-outline">KRAV</span>
-                  </h2>
-                </div>
-                <div className="space-y-8 text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-xl">
-                  <p className="text-white font-medium text-2xl tracking-tight leading-tight">
-                    Når du har trent regelmessig (2 ganger per uke) i ca. 3-4 måneder gis det mulighet til at du kan gå opp til en test til 5 KYU gult belte.
-                  </p>
-                  <p>
-                    I tillegg til konkrete fysiske krav er det viktig at du kan knyte ditt belte (Obi) med riktig knute. Samtidig er vi opptatt av at du viser god 
-                    budoetikette i form av korrekte hilsninger mot både instruktører og dine kolleger på matta. Drakten du har på deg er ren, og du har påsydde JJN merker evt. også klubbens merker.
-                  </p>
-                </div>
-                <div className="pt-4">
+              <div className="space-y-8 text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-3xl">
+                <p>
+                I tillegg til konkrete fysiske krav er det viktig at du kan knyte ditt belte (Obi) med riktig knute.
+                Samtidig er vi opptatt av at du viser god budoetikette i form av korrekte hilsninger mot både
+                instruktører og dine kolleger på matta. Drakten du har på deg er ren, og du har påsydde JJN merker
+                evt. også klubbens merker.
+                </p>
+
+                <div className="pt-6">
                   <button 
                     onClick={() => alert("Laster ned PDF...")}
                     className="group flex items-center gap-10 py-6 px-10 border-[1px] border-white/10 bg-transparent hover:border-jjn-orange transition-all duration-300 outline-none"
                   >
                     <div className="flex flex-col text-left">
-                      <span className="text-gray-500 font-black uppercase text-[10px] tracking-[0.3em] mb-1 group-hover:text-jjn-orange/60 transition-colors">5_Kyu_System.pdf</span>
+                      <span className="text-gray-500 font-black uppercase text-[10px] tracking-[0.3em] mb-1 group-hover:text-jjn-orange/60 transition-colors">5_Kyu_Pensum_2021.pdf</span>
                       <span className="text-white font-black uppercase text-xl tracking-tighter group-hover:text-jjn-orange transition-colors">Last ned pensum</span>
                     </div>
                     <Download className="text-white/20 group-hover:text-jjn-orange transition-colors duration-300" size={28} />
                   </button>
                 </div>
               </div>
-              <div className="w-full">
-                <div className="aspect-[3/4] lg:aspect-[4/5] border border-white/10 relative overflow-hidden group shadow-2xl w-full max-w-md mx-auto bg-[#1a1a1a]">
-                   <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1200" alt="Gult Belte" className="w-full h-full object-cover grayscale brightness-[0.2] group-hover:scale-105 transition-all duration-[2000ms]" />
+            </div>
+
+            {/* Bildefelt Desktop (4 av 12 kolonner) */}
+            <div className="hidden lg:block lg:col-span-4 h-full pl-0">
+              <div className="w-full aspect-[1/1.414] border-y border-r border-white/10 relative overflow-hidden shadow-2xl bg-[#1a1a1a]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center opacity-30">
+                  <FileText size={80} strokeWidth={1} className="text-white mb-4" />
+                  <span className="text-white font-black uppercase tracking-[0.4em] text-[10px]">Pensumkrav</span>
                 </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                  alt="Pensum Dokument" 
+                  className="w-full h-full object-cover grayscale brightness-50 contrast-125 hover:brightness-75 transition-all duration-700"
+                />
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* --- 501: GRUNNLEGGENDE --- */}
-        <section className="relative py-24 md:py-40 bg-[#050505] border-b border-white/5">
-          <GridGuides />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l border-white/10 bg-[#050505] relative z-10">
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-1 flex flex-col justify-center">
-                <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block">501 / 基礎</span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter leading-none">
-                  GRUNNLEGGENDE <br/><span className="text-outline">ELEMENTER</span>
-                </h2>
-              </div>
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-2 text-gray-400 font-light text-lg leading-relaxed">
-                <p>
-                  <strong>Stående (rei), Klarposisjon (yoi) og Guard posisjon (kamai).</strong><br/>
-                  Når du hilser mot angriper, står du samlet med bena. Du bukker med blikket rettet mot angriper. Fra denne posisjonen setter du kroppen din i beredskap via det vi kaller en yoi posisjon. Hendene er knyttet foran deg, og du har skulder breddes avstand mellom dine føtter. Du har en viss spenning i kroppen. Guard posisjonen indikerer at du er klar til å forsvare deg, og denne guarden har åpne hender. 
-                  Du står i god stilling med god balanse og hendene dine er såpass høye at du dekker hodet.
-                </p>
-              </div>
+            {/* Mobil-bilde */}
+            <div className="lg:hidden w-full aspect-[1/1.414] border border-white/10 relative overflow-hidden my-12 shadow-2xl bg-[#1a1a1a]">
+              <img 
+                src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                alt="Pensum Mobil" 
+                className="w-full h-full object-cover grayscale brightness-50 contrast-125"
+              />
             </div>
-            <VideoGrid count={1} startId={1} noTopBorder />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* --- 502: FORSVAR MOT DYTT --- */}
-        <section className="relative py-24 md:py-40 bg-[#0c0c0c] border-b border-white/5">
-          <GridGuides />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l border-white/10 bg-[#0c0c0c] relative z-10">
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-1 flex flex-col justify-center">
-                <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block">502 / 受身</span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter leading-none">
-                  ANGRIPER <br/><span className="text-outline">DYTTER DEG</span>
-                </h2>
-              </div>
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-2 text-gray-400 font-light text-lg leading-relaxed">
-                <p>
-                  <strong>Volt forover, volt bakover, ryggfall og sidefall.</strong><br/>
-                  Det forventes at du mestrer volter under god kroppskontroll. Dette er nødvendig for en behagelig og trygg Ju jitsu trening.
-                </p>
-              </div>
-            </div>
-            <VideoGrid count={4} startId={2} noTopBorder />
-          </div>
-        </section>
-
-        {/* --- 503: FRA SITTEPOSISJON --- */}
-        <section className="relative py-24 md:py-40 bg-[#050505] border-b border-white/5">
-          <GridGuides />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l border-white/10 bg-[#050505] relative z-10">
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-1 flex flex-col justify-center">
-                <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block">503 / 寝技</span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter leading-none">
-                  FRA <br/><span className="text-outline">SITTEPOSISJON</span>
-                </h2>
-              </div>
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-2 text-gray-400 font-light text-lg leading-relaxed">
-                <p>
-                  Beveg deg rundt en stående angriper. Beskytt deg og bruk slag/spark for å regulere avstand. Målet er kontroll og <strong>teknisk oppgang (tachi agari)</strong> til stående guard.
-                </p>
-              </div>
-            </div>
-            <VideoGrid count={1} startId={6} noTopBorder />
-          </div>
-        </section>
-
-        {/* --- 504: RETT SLAG KOMBO --- */}
-        <section className="relative py-24 md:py-40 bg-[#0c0c0c] border-b border-white/5">
-          <GridGuides />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l border-white/10 bg-[#0c0c0c] relative z-10">
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-1 flex flex-col justify-center">
-                <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block">504 / 組合せ</span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter leading-none">
-                  RETT SLAG <br/><span className="text-outline">KOMBINASJON</span>
-                </h2>
-              </div>
-              <div className="p-10 border-r border-b border-white/10 lg:col-span-2 text-gray-400 font-light text-lg leading-relaxed">
-                <p>
-                  Forflytning bakover med avledninger. Svar med slag, fellinger (hiki/o soto otoshi) og kontrollgrep (ude hishigi hiza gatame) i stående posisjon.
-                </p>
-              </div>
-            </div>
-            <VideoGrid count={4} startId={7} noTopBorder />
-          </div>
-        </section>
-
-        {/* --- PRAKTISK VISNING --- */}
-        <section className="relative py-24 md:py-40 bg-[#050505] border-b border-white/5">
-          <GridGuides />
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+      {/* --- DETALJERT PENSUM --- */}
+      <section className="relative py-24 md:py-40 bg-[#0c0c0c]">
+        {/* Ingen midtlinje her, kun ytterlinjer */}
+        <PageSectionGuides opacity="opacity-[0.05]" showMiddle={false} />
+        
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+          <div className="max-w-4xl mx-auto space-y-14">
             
-            {/* OVERSKRIFT & INTRO - Bakgrunnslinjene er synlige her */}
-            <div className="mb-24 px-10 lg:px-0 relative z-10">
-               <span className="text-jjn-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block">Testen / 審査</span>
-               <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-10">
-                PRAKTISK VISNING OG <br/><span className="text-outline">GJENNOMFØRING AV EN TEST</span>
-               </h2>
-               <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-2xl">
-                 Testen starter med lett oppvarming. Deretter skal du vise de ulike teknikkene i en dynamisk serie som følger:
-               </p>
-            </div>
-
-            {/* DEL 1 SEKSJON - Maskerer linjene bak tekstboksen */}
-            <div className="grid grid-cols-1 lg:grid-cols-1 gap-0 bg-[#050505] relative z-10 mb-0">
-              <div className="p-10 border border-white/10 bg-[#050505] relative z-10">
-                <h3 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter mb-8">DEL 1</h3>
-                <div className="space-y-6 text-gray-400 font-light text-lg leading-relaxed">
-                  <p>
-                    Du starter vendt vekk fra angriper i guard. Angriper dytter deg bakfra, og du gjør en volt forover. Du må da komme deg opp i guard. Deretter gjør du en volt mot angriper igjen uten dytt.
-                  </p>
-                  <p>
-                    Deretter dytter angriper deg forfra hvor du viser volt bakover, og du snur deg rundt og gjør samme volt mot angriper igjen.
-                  </p>
-                  <p>
-                    Angriper vil da dytte deg forfra igjen, og du viser da ryggfall med teknisk oppgang.
-                  </p>
-                  <p>
-                    Angriper vil deretter komme på deg igjen, og angripe deg med høyre og venstre slag. Du gjør forsvaret, kaster og viser kontrollgrep.
-                  </p>
-                </div>
+            {/* 501 */}
+            <div className="space-y-8">
+              <h3 className="text-white font-black text-2xl uppercase tracking-widest leading-none">501. Grunnleggende tekniske elementer</h3>
+              <ul className="list-none space-y-3 pl-0">
+                {["Stående (rei).", "Klarposisjon (yoi).", "Guard posisjon (kamai)."].map((item, i) => (
+                  <li key={i} className="flex items-center gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0"></div> {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="text-gray-400 text-lg font-light leading-relaxed space-y-6 pt-2">
+                <p>
+                  Når du hilser mot angriper, står du samlet med bena. Du bukker med blikket rettet mot angriper. Fra denne posisjonen setter du kroppen din i beredskap via det vi kaller en yoi posisjon. 
+                  Hendene er knyttet foran deg, og du har skulder breddes avstand mellom dine føtter. Du har en viss spenning i kroppen.
+                </p>
+                <p>
+                  Guard posisjonen indikerer at du er klar til å forsvare deg, og denne guarden har åpne hender. Du står i god stilling med god balanse og hendene dine er såpass høye at du dekker hodet.
+                </p>
               </div>
             </div>
-            {/* VideoGrid uten 'mt-4' slik at linjene strekker seg helt opp */}
-            <VideoGrid count={1} startId={11} noTopBorder />
 
-            {/* DEL 2 SEKSJON - Maskerer linjene bak tekstboksen */}
-            <div className="grid grid-cols-1 lg:grid-cols-1 gap-0 bg-[#050505] relative z-10 mt-20 mb-0">
-              <div className="p-10 border border-white/10 bg-[#050505] relative z-10">
-                <h3 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter mb-8">DEL 2</h3>
-                <div className="space-y-6 text-gray-400 font-light text-lg leading-relaxed">
-                  <p>
-                    Du sitter i guard. Angriper holder pads (stor pute) og beveger seg rundt deg. I det angriper er nære deg viser du ulike slag og spark teknikker. Når du føler at du har riktig avstand kommer du deg opp i guard, via tachi agari.
-                  </p>
-                </div>
-              </div>
+            {/* MELLOM-OVERSKRIFT FRA PDF */}
+            <div>
+              <h2 className="text-jjn-orange font-black text-3xl uppercase tracking-tighter">Forsvar mot ulike angrepsformer</h2>
             </div>
-            <VideoGrid count={1} startId={12} noTopBorder />
 
-            {/* AVSLUTTENDE MERKNAD - Ren tekst uten oransje strek eller skillelinje */}
-            <div className="mt-16 bg-transparent relative z-10">
-               <p className="text-white font-bold uppercase tracking-[0.1em] text-sm md:text-base leading-relaxed">
-                Del 1 er den viktigste delen ved en gradering. Det å kunne vise at du behersker rette slag teknisk bra i bevegelse med god balanse anser vi som viktig.
+            {/* 502 */}
+            <div className="space-y-8">
+              <h3 className="text-white font-black text-2xl uppercase tracking-widest leading-none">502. Angriper dytter deg ....</h3>
+              <ul className="list-none space-y-3 pl-0">
+                {[
+                  "Volt forover (kaiten mae ukemi). Fra stående til stående posisjon.",
+                  "Volt bakover (kaiten ushiro ukemi). Fra stående til stående posisjon.",
+                  "Ryggfall og sideveis fall (ushiro og yoko ukemi)."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0"></div> {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-gray-400 text-lg font-light leading-relaxed pt-2">
+                Det forventes at du mestrer volter under god kroppskontroll. For en litt mer behagelig Ju jitsu trening er det nødvendig at du føler kontroll over kroppen.
               </p>
             </div>
 
+            {/* 503 */}
+            <div className="space-y-8">
+              <h3 className="text-white font-black text-2xl uppercase tracking-widest leading-none">503. Fra sitteposisjon (guard) blir du angrepet fra stående angriper ....</h3>
+              <ul className="list-none space-y-3 pl-0">
+                {[
+                  "Beveg det rundt en angriper som slår og sparker mot deg. Beskytt deg, og bruk egne slag og spark for å holde angriper unna. Reguler avstand ved å legge deg ned i sideveis fall.",
+                  "Målet må være å få kontroll og komme deg opp i guard. Teknisk oppgang (tachi agari), blir derfor en viktig teknikk i denne sammenheng."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="text-gray-400 text-lg font-light leading-relaxed pt-2">
+                <p>
+                  Det forventes at du behersker overgangen fra sittende posisjon til stående posisjon flytende, og gjerne begge veier. Fra sitteposisjon bør du kunne fremvise rette slagteknikker, samt rette spark. Kan du i tillegg vise andre slag- og spark teknikker er dette en fordel.
+                </p>
+              </div>
+            </div>
+
+            {/* 504 */}
+            <div className="space-y-8">
+              <h3 className="text-white font-black text-2xl uppercase tracking-widest leading-none">504. Angriper slår et rett slag kombinasjon ....</h3>
+              <ul className="list-none space-y-3 pl-0">
+                {[
+                  "Forflytning bakover med avledninger av slagene.",
+                  "Svar med samme slagkombinasjon. Du kan også legge til hiza geri, og evt. rett spark (mae geri).",
+                  "Kast med variasjon mellom hiki o toshi og o soto otoshi.",
+                  "Kontrollgrep: ude hishigi hiza gatame i stående posisjon. Løft angriper opp på siden, ta et steg over og lås armen."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* PRAKTISK VISNING --- */}
+            <h2 className="text-jjn-orange font-black text-3xl uppercase tracking-tighter">Praktisk visning og gjennomføring av en test</h2>
+
+              
+              <p className="text-gray-400 text-lg font-light leading-relaxed max-w-2xl">
+                Testen starter med lett oppvarming. Deretter skal du vise de ulike teknikkene i en dynamisk serie som følger:
+              </p>
+
+              <div className="space-y-20">
+                {/* Del 1 */}
+                <div className="space-y-8">
+                  <h4 className="text-white font-black text-xl uppercase tracking-widest leading-none">Del 1.</h4>
+                  <ul className="list-none space-y-3 pl-0">
+                {[
+                  "Du starter vendt vekk fra angriper i guard. Angriper dytter deg bakfra, og du gjør en volt forover. Du må da komme deg opp i guard. Deretter gjør du en volt mot angriper igjen uten dytt.",
+                  "Deretter dytter angriper deg forfra hvor du viser volt bakover, og du snur deg rundt og gjør samme volt mot angriper igjen.",
+                  "Angriper vil da dytte deg forfra igjen, og du viser da ryggfall med teknisk oppgang.",
+                  "Angriper vil deretter komme på deg igjen, og angripe deg med høyre og venstre slag. Du gjør forsvaret, kaster og viser kontrollgrep."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                  </li>
+                ))}
+              </ul>
+                </div>
+
+                {/* Del 2 */}
+                <div className="space-y-8">
+                  <h4 className="text-white font-black text-xl uppercase tracking-widest leading-none">Del 2.</h4>
+                  <ul className="list-none space-y-3 pl-0">
+                {[
+                  "Du sitter i guard. Angriper holder pads (stor pute) og beveger seg rundt deg. I det angriper er nære deg viser du ulike slag og spark teknikker. Når du føler at du har riktig avstand kommer du deg opp i guard, via tachi agari."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
+                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                  </li>
+                ))}
+              </ul>
+                </div>
+              </div>
+
+              <div>
+              <p className="text-gray-400 text-lg font-light leading-relaxed max-w-2xl">
+              Del 1 er den viktigste delen ved en gradering. Det å kunne vise at du behersker rette slag teknisk bra i
+              bevegelse med god balanse anser vi som viktig.
+              </p>
+              </div>
+
+              {/* Signatur */}
+              <div className="pt-16 text-gray-500 text-xs space-y-1 uppercase tracking-widest">
+                <p className="text-white font-black text-sm mb-4">Lykke til</p>
+                <p>Kyoshi</p>
+                <p>Rune S. Henrichsen</p>
+                <p>Juni 2021</p>
+              </div>
+            
+
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <MarqueeText />
     </div>

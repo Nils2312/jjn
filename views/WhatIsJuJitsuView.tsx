@@ -69,7 +69,7 @@ export const WhatIsJuJitsuView: React.FC = () => {
                     ].map((text, i) => (
                       <li key={i} className="flex gap-4 items-start">
                         {/* Firkantene er nå grå (bg-white/20) for å matche linjene */}
-                        <div className="w-1.5 h-1.5 md:w- md:h-1 bg-white/20 shrink-0 mt-[8px] md:mt-[10px]"></div>
+                        <div className="w-1.5 h-1.5 md:w- md:h-1.5 bg-jjn-orange shrink-0 mt-[8px] md:mt-[11px]"></div>
                         <span className="text-gray-400 font-light">{text}</span>
                       </li>
                     ))}

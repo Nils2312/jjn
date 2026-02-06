@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { CURRICULUM_ADULTS } from '../constants';
 import { ChevronRight } from 'lucide-react';
@@ -21,13 +22,13 @@ export const CurriculumAdultView: React.FC<CurriculumAdultViewProps> = ({ onNavi
   // Plassholder-bilder for PDF-forsider (alltid i farger)
   const getPlaceholderImage = (idx: number) => {
     const images = [
-      "/images/voksen_pdf1.jpg",
-      "/images/voksen_pdf2.png",
-      "/images/voksen_pdf3.png",
-      "/images/voksen_pdf4.png",
-      "/images/voksen_pdf5.png",
-      "/images/voksen_pdf6.png",
-      "/images/voksen_pdf7.png",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1517438476312-10d79c077509?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518619491930-37f2756fb864?q=80&w=600&auto=format&fit=crop",
     ];
     return images[idx % images.length];
   };
@@ -53,8 +54,8 @@ export const CurriculumAdultView: React.FC<CurriculumAdultViewProps> = ({ onNavi
           </div>
         </header>
 
-        {/* --- SECTION 2: PENSUM ARKIV --- */}
-        <section className="relative py-24 md:py-40 animate-fade-in-up opacity-0 [animation-delay:600ms]">
+        {/* --- PENSUM ARKIV --- */}
+        <section className="relative py-24 md:py-40 bg-[#0c0c0c] animate-fade-in-up opacity-0 [animation-delay:450ms]">
           <div className="absolute inset-0 pointer-events-none opacity-5">
             <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 flex justify-between">
               <div className="w-px h-full bg-white"></div>
@@ -65,7 +66,7 @@ export const CurriculumAdultView: React.FC<CurriculumAdultViewProps> = ({ onNavi
           </div>
 
           <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-
+            {/* Gridet starter nå direkte uten overskrift eller intro-seksjon */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-white/10 relative z-10">
               {CURRICULUM_ADULTS.map((item, idx) => (
                 <div 
@@ -81,7 +82,7 @@ export const CurriculumAdultView: React.FC<CurriculumAdultViewProps> = ({ onNavi
                       <img 
                         src={getPlaceholderImage(idx)} 
                         alt={item.label}
-                        className="w-full h-full object-cover brightness-[0.75] group-hover:brightness-100 transition-all duration-700"
+                        className="w-full h-full object-cover brightness-[0.85] group-hover:brightness-100 transition-all duration-700"
                       />
                     </div>
 

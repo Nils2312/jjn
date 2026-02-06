@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { View } from '../types';
 import { Button } from '../components/Button';
@@ -23,12 +24,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0c0c0c] via-transparent to-[#0c0c0c]" />
         </div>
 
-        {/* Økt padding-top ytterligere (pt-64 på mobil, pt-48 på desktop) for å dytte teksten lenger ned */}
         <div className="relative z-20 w-full max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 pt-64 md:pt-48">
           <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">
             Ju Jitsu Norge / 武術
           </span>
-          {/* Redusert tekststørrelse til 9vw/140px for en mer elegant look på Mac/mindre skjermer */}
           <h1 className="text-[9vw] 2xl:text-[140px] font-black uppercase text-white leading-[0.85] tracking-tighter mb-12 select-none">
             <span className="block animate-slide-in-bottom opacity-0 [animation-delay:200ms]">JU JITSU</span>
             <span className="block text-outline animate-slide-in-bottom opacity-0 [animation-delay:350ms]">NORGE</span>
@@ -122,14 +121,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-1 border border-white/5">
             {[
               { num: "01", title: "Basis & Balanse", desc: "Grunnleggende teknikker, bevegelse og kroppsforståelse.", img: "/images/3.jpg" },
-              { num: "02", title: "Selvforsvar", desc: "Effektive teknikker mot realistiske angrep og situasjoner.", img: "/images/4.jpg" },
+              { num: "02", title: "Selvforsvar", desc: "Teknikker mot realistiske angrep og situasjoner.", img: "/images/4.jpg" },
               { num: "03", title: "Anvendelse", desc: "Bruk av teknikker i realistiske og varierte scenarioer.", img: "/images/5.jpg" }
             ].map((item, idx) => (
-              <div key={idx} className="group relative aspect-[3/4] overflow-hidden bg-[#0c0c0c] p-8 md:p-10 lg:p-12 transition-all duration-500">
+              <div key={idx} className="group relative aspect-square md:aspect-[3/4] min-h-[400px] overflow-hidden bg-[#0c0c0c] p-8 md:p-10 lg:p-12 transition-all duration-500">
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <img 
                     src={item.img} 
-                    className="w-full h-full object-cover opacity-25 transition-transform duration-1000 group-hover:scale-105" 
+                    className="w-full h-full object-cover opacity-25 transition-transform duration-1000 group-hover:scale-110" 
                     alt={item.title} 
                   />
                 </div>
@@ -140,7 +139,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter group-hover:text-jjn-orange transition-colors duration-500 leading-none">
                     {item.title}
                   </h3>
-                  <p className="text-gray-300 text-[10px] sm:text-[11px] lg:text-[12px] font-light leading-relaxed max-w-xs uppercase tracking-widest">
+                  <p className="text-gray-100 text-xs md:text-sm font-light leading-relaxed max-w-md uppercase tracking-widest">
                     {item.desc}
                   </p>
                 </div>
@@ -179,7 +178,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </h2>
               </div>
               <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-md">
-                Hvert år samles vi til nasjonale treningssamlinger og den tradisjonsrike sommerleiren. Vi vennskap og utvikler teknisk ferdighet på tvers av klubbene.
+                Hvert år samles vi til nasjonale treningssamlinger og den tradisjonsrike sommerleiren. Her bygger vi vennskap og utvikler teknisk ferdighet på tvers av klubbene.
               </p>
               <div className="pt-2">
                 <Button onClick={() => onNavigate(View.EVENTS)}>Se arrangementer</Button>
@@ -202,8 +201,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
           <div className="max-w-4xl mb-12">
             <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">Progresjon / 道</span>
-            <h2 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none">
-              MOT <br/><span className="text-outline">SORT BELTE</span>
+            <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+              PENSUM & <br/><span className="text-outline">GRADERINGER</span>
             </h2>
           </div>
 

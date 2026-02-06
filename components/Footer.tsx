@@ -10,7 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, currentView }) => {
   return (
-    <footer className="bg-[#0c0c0c] relative overflow-hidden border-t border-white/5">
+    <footer className="bg-[#0c0c0c] w-full relative overflow-hidden border-t border-white/5">
       
       {/* --- VERTIKALE GUIDER --- */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-0">
@@ -21,50 +21,53 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, currentView }) => {
         </div>
       </div>
 
-      <div className="max-w-[1600px] mx-auto relative z-10">
-        
-        {/* --- TOPP-GRID: LOGO & KONTAKT --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border-b border-white/5">
-          
-          {/* Venstre: Merkevare */}
-          <div className="py-20 md:py-28 px-6 md:px-12 lg:px-24 lg:border-r border-white/5 flex flex-col justify-center">
-            <div className="md:pl-10">
-              <div 
-                className="cursor-pointer group inline-block mb-10" 
-                onClick={() => onNavigate(View.HOME)}
-              >
-                <img src={LOGO_URL} alt="Ju Jitsu Norge" className="h-14 md:h-18 w-auto block group-hover:scale-105 transition-transform duration-500" />
+      {/* --- TOPP-GRID: LOGO & KONTAKT --- */}
+      <div className="w-full border-b border-white/5 relative z-10">
+        <div className="max-w-[1600px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+            
+            {/* Venstre: Merkevare */}
+            <div className="py-20 md:py-28 px-6 md:px-12 lg:px-24 lg:border-r border-white/5 flex flex-col justify-center">
+              <div className="md:pl-10">
+                <div 
+                  className="cursor-pointer group inline-block mb-10" 
+                  onClick={() => onNavigate(View.HOME)}
+                >
+                  <img src={LOGO_URL} alt="Ju Jitsu Norge" className="h-14 md:h-18 w-auto block group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-md">
+                  Vi forvalter tradisjonell kampkunst gjennom moderne metodikk. En nasjonal allianse for utvikling av ju jitsu i Norge.
+                </p>
               </div>
-              <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-md">
-                Vi forvalter tradisjonell kampkunst gjennom moderne metodikk. En nasjonal allianse for utvikling av ju jitsu i Norge.
-              </p>
+            </div>
+
+            {/* Høyre: Kontakt-CTA - Justert padding for å flytte teksten helt til venstre i sin kolonne (inntil skillelinjen) */}
+            <div className="relative group flex">
+              <a 
+                href="mailto:kontakt@jujitsunorge.no"
+                className="flex-grow flex flex-col justify-center py-20 md:py-28 px-6 md:pl-0 lg:pl-0 pr-6 transition-all duration-500 bg-transparent relative"
+              >
+                <div className="flex flex-col md:pl-10">
+                  <span className="text-jjn-orange font-black uppercase tracking-[0.5em] text-[10px] mb-4 block">Forespørsler / 連絡</span>
+                  <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none group-hover:text-jjn-orange transition-colors">
+                    START EN <br/><span className="text-outline">SAMTALE</span>
+                  </h2>
+                  
+                  <div className="mt-8 flex items-center gap-3 text-gray-500 group-hover:text-white transition-colors">
+                    <span className="text-xs md:text-sm font-black uppercase tracking-widest">kontakt@jujitsunorge.no</span>
+                    <ChevronRight size={16} strokeWidth={3} className="text-gray-600 group-hover:text-jjn-orange group-hover:translate-x-1 transition-all duration-500" />
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
-
-          {/* Høyre: Kontakt-CTA */}
-          <div className="relative group flex">
-            <a 
-              href="mailto:kontakt@jujitsunorge.no"
-              className="flex-grow flex flex-col justify-center py-20 md:py-28 px-6 md:px-12 lg:px-24 transition-all duration-500 bg-transparent relative"
-            >
-              <div className="flex flex-col md:pl-10">
-                <span className="text-jjn-orange font-black uppercase tracking-[0.5em] text-[10px] mb-4 block">Forepørsler / 連絡</span>
-                <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none group-hover:text-jjn-orange transition-colors">
-                  START EN <br/><span className="text-outline">SAMTALE</span>
-                </h2>
-                
-                <div className="mt-8 flex items-center gap-3 text-gray-500 group-hover:text-white transition-colors">
-                  <span className="text-xs md:text-sm font-black uppercase tracking-widest">kontakt@jujitsunorge.no</span>
-                  <ChevronRight size={16} strokeWidth={3} className="text-gray-600 group-hover:text-jjn-orange group-hover:translate-x-1 transition-all duration-500" />
-                </div>
-              </div>
-            </a>
-          </div>
         </div>
+      </div>
 
-        {/* --- NAVIGASJON GRID --- */}
-        <div className="px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-b border-white/5">
+      {/* --- NAVIGASJON GRID --- */}
+      <div className="w-full border-b border-white/5 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0">
             
             {/* Utforsk */}
             <div className="py-16 md:pl-10 md:pr-10 lg:border-r border-white/5">
@@ -157,8 +160,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, currentView }) => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* --- BUNN-BAR: LEGAL & CREDITS --- */}
+      {/* --- BUNN-BAR: LEGAL & CREDITS --- */}
+      <div className="w-full relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
           <div className="py-12 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex flex-col items-center md:items-start md:pl-10">
               <p className="text-[9px] text-white/20 font-black uppercase tracking-[0.5em]">
@@ -178,7 +185,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, currentView }) => {
             </div>
           </div>
         </div>
-
       </div>
     </footer>
   );

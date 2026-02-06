@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { MarqueeText } from '../components/MarqueeText';
@@ -18,10 +19,10 @@ export const CurriculumKidsView: React.FC = () => {
   // Plassholder-bilder for PDF-forsider (fargerike barnepensum-bilder)
   const getPlaceholderImage = (idx: number) => {
     const images = [
-      "/images/barn_pdf1.png",
-      "/images/barn_pdf2.png",
-      "/images/barn_pdf3.png",
-      "/images/barn_pdf4.png",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1517438476312-10d79c077509?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600&auto=format&fit=crop",
     ];
     return images[idx % images.length];
   };
@@ -47,52 +48,8 @@ export const CurriculumKidsView: React.FC = () => {
           </div>
         </header>
 
-        {/* --- SECTION 1: INTRODUKSJON --- */}
-        <section className="relative py-24 md:py-40 border-b border-white/5 bg-[#0c0c0c] animate-fade-in-up opacity-0 [animation-delay:450ms]">
-          <div className="absolute inset-0 pointer-events-none opacity-5">
-            <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 flex justify-between">
-              <div className="w-px h-full bg-white"></div>
-              <div className="w-px h-full bg-white hidden lg:block"></div>
-              <div className="w-px h-full bg-white"></div>
-            </div>
-          </div>
-
-          <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center relative z-10">
-              <div className="order-2 lg:order-1 w-full">
-                <div className="aspect-[3/2] lg:aspect-[4/3] border border-white/10 relative overflow-hidden group shadow-2xl w-full">
-                  <img 
-                    src="/images/14.jpg" 
-                    alt="Barnetrening" 
-                    className="w-full h-full object-cover brightness-[0.7] transition-all duration-[2000ms]"
-                  />
-                  <div className="absolute inset-0 bg-jjn-orange/5 mix-blend-overlay" />
-                </div>
-              </div>
-              
-              <div className="order-1 lg:order-2 space-y-10 py-16 lg:py-0 lg:pl-24">
-                <div>
-                  <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">01 / Lek & Disiplin</span>
-                  <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
-                    MESTRING OG <br/><span className="text-outline">TRYGGHET</span>
-                  </h2>
-                </div>
-                
-                <div className="space-y-8 text-gray-400 text-lg md:text-xl font-light leading-relaxed w-full">
-                  <p className="text-white font-medium text-2xl tracking-tight leading-tight max-w-xl">
-                    Barnepensum i Ju Jitsu Norge er tilpasset barns motoriske utvikling.
-                  </p>
-                  <p className="w-full">
-                    Vi fokuserer på lek, disiplin, koordinasjon og grunnleggende selvforsvar som bygger selvtillit og trygghet i hverdagen.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* --- SECTION 2: PENSUM GRID --- */}
-        <section className="relative py-24 md:py-40 bg-[#050505] animate-fade-in-up opacity-0 [animation-delay:600ms]">
+        {/* --- PENSUM GRID --- */}
+        <section className="relative py-24 md:py-40 bg-[#0c0c0c] animate-fade-in-up opacity-0 [animation-delay:450ms]">
           <div className="absolute inset-0 pointer-events-none opacity-5">
             <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 flex justify-between">
               <div className="w-px h-full bg-white"></div>
@@ -103,13 +60,7 @@ export const CurriculumKidsView: React.FC = () => {
           </div>
 
           <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-            <div className="mb-24">
-              <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">02 / Arkiv</span>
-              <h2 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none">
-                LAST NED <br/><span className="text-outline">PENSUM</span>
-              </h2>
-            </div>
-
+            {/* Gridet starter nå direkte uten overskrift eller intro-seksjon */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-white/10 relative z-10">
               {curriculumItems.map((item, idx) => (
                 <div 
@@ -125,7 +76,7 @@ export const CurriculumKidsView: React.FC = () => {
                       <img 
                         src={getPlaceholderImage(idx)} 
                         alt={item.label}
-                        className="w-full h-full object-cover brightness-[0.75] group-hover:brightness-100 transition-all duration-700"
+                        className="w-full h-full object-cover brightness-[0.85] group-hover:brightness-100 transition-all duration-700"
                       />
                     </div>
 
