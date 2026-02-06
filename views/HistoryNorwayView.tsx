@@ -23,12 +23,12 @@ const HistoryGridGuides = ({ opacity = "opacity-[0.05]" }: { opacity?: string })
 };
 
 // Fleksibel bildekomponent som tar inn en egendefinert aspect-ratio klasse
-const HistoryImage = ({ src, alt, aspectClass = "aspect-[1/1.414]", className = "" }: { src: string; alt: string; aspectClass?: string; className?: string }) => (
+const HistoryImage = ({ src, alt, aspectClass = "aspect-[1/1]", className = "" }: { src: string; alt: string; aspectClass?: string; className?: string }) => (
   <div className={`w-full ${aspectClass} border border-white/10 relative overflow-hidden shadow-2xl bg-[#1a1a1a] ${className}`}>
     <img 
       src={src} 
       alt={alt} 
-      className="w-full h-full object-cover grayscale brightness-50 contrast-125 hover:brightness-75 transition-all duration-700"
+      className="w-full h-full object-cover brightness-90 contrast-100 hover:brightness-100 transition-all duration-700"
     />
     <div className="absolute inset-0 bg-jjn-orange/5 mix-blend-overlay" />
   </div>
@@ -129,12 +129,12 @@ export const HistoryNorwayView: React.FC = () => {
             <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-64 items-center lg:items-stretch">
               <HistoryImage 
                 aspectClass="aspect-[1/1.414]" 
-                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800" 
+                src="/images/historie1.png" 
                 alt="Haakon Schønning" 
               />
               <HistoryImage 
-                aspectClass="aspect-[4/3]" 
-                src="https://images.unsplash.com/photo-1517438476312-10d79c077509?q=80&w=800" 
+                aspectClass="aspect-[5/4.2343]" 
+                src="/images/historie2.jpg" 
                 alt="Politi Ju Jitsu Trening" 
               />
             </div>

@@ -82,9 +82,9 @@ export const WhatIsJuJitsuView: React.FC = () => {
             <div className="lg:col-span-5 order-1 lg:order-2">
               <div className="aspect-[3/4] border border-white/10 relative overflow-hidden group shadow-2xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=1200&auto=format&fit=crop" 
+                  src="/images/5.jpg" 
                   alt="Ju Jitsu Fokus" 
-                  className="w-full h-full object-cover grayscale brightness-[0.4] contrast-125 group-hover:scale-105 transition-all duration-[2000ms]"
+                  className="w-full h-full object-cover brightness-[0.7] contrast-125 group-hover:scale-100 transition-all duration-[2000ms]"
                 />
                 <div className="absolute inset-0 bg-jjn-orange/5 mix-blend-overlay" />
               </div>
