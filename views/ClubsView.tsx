@@ -178,7 +178,7 @@ export const ClubsView: React.FC = () => {
                       <img 
                         src={club.img} 
                         alt={club.name} 
-                        className="w-full h-full object-cover brightness-75 grayscale contrast-125 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:brightness-100"
+                        className="w-full h-full object-cover brightness-[0.7] contrast-100 transition-transform duration-5000"
                       />
                     </div>
                     <div className="space-y-2">

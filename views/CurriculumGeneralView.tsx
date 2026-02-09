@@ -55,7 +55,7 @@ export const CurriculumGeneralView: React.FC = () => {
               </div>
 
               <div className="w-full">
-                <div className="aspect-[3/2] lg:aspect-[4/3] border border-white/10 relative overflow-hidden group shadow-2xl w-full">
+                <div className="aspect-[3/2] lg:aspect-[4/3] border border-white/10 relative overflow-hidden group w-full">
                   <img 
                     src="/images/13.jpg" 
                     alt="Pensum Trening" 

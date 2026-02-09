@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { MarqueeText } from '../components/MarqueeText';
 
@@ -22,15 +23,14 @@ const HistoryGridGuides = ({ opacity = "opacity-[0.05]" }: { opacity?: string })
   );
 };
 
-// Fleksibel bildekomponent som tar inn en egendefinert aspect-ratio klasse
-const HistoryImage = ({ src, alt, aspectClass = "aspect-[1/1]", className = "" }: { src: string; alt: string; aspectClass?: string; className?: string }) => (
-  <div className={`w-full ${aspectClass} border border-white/10 relative overflow-hidden shadow-2xl bg-[#1a1a1a] ${className}`}>
+// Fleksibel bildekomponent uten tvungen aspect-ratio for å unngå cropping
+const HistoryImage = ({ src, alt, className = "" }: { src: string; alt: string; className?: string }) => (
+  <div className={`w-full relative overflow-hidden ${className}`}>
     <img 
       src={src} 
       alt={alt} 
-      className="w-full h-full object-cover brightness-90 contrast-100 hover:brightness-100 transition-all duration-700"
+      className="w-full h-auto brightness-90 contrast-100 hover:brightness-100 transition-all duration-700 block"
     />
-    <div className="absolute inset-0 bg-jjn-orange/5 mix-blend-overlay" />
   </div>
 );
 
@@ -41,7 +41,8 @@ export const HistoryNorwayView: React.FC = () => {
       {/* --- HERO --- */}
       <header className="relative pt-48 pb-16 border-b border-white/5 z-10 bg-[#0c0c0c]">
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-          <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">Arkiv / 歴史</span>
+          {/* Animasjon endret til 400ms delay for å komme etter overskriften */}
+          <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0 [animation-delay:400ms]">Arkiv / 歴史</span>
           <h1 className="text-[7vw] 2xl:text-[100px] font-black uppercase text-white leading-[0.9] tracking-tighter animate-slide-in-bottom opacity-0 [animation-delay:200ms]">
             HISTORIEN <br/><span className="text-outline">I NORGE</span>
           </h1>
@@ -75,10 +76,9 @@ export const HistoryNorwayView: React.FC = () => {
                 «defendu».
                 </p>
                 
-                {/* Mobil-bilde 1 */}
+                {/* Mobil-bilder vises sekvensielt */}
                 <HistoryImage 
                   className="lg:hidden my-8"
-                  aspectClass="aspect-[1/1.414]" 
                   src="/images/historie1.png" 
                   alt="Haakon Schønning" 
                 />
@@ -102,10 +102,8 @@ export const HistoryNorwayView: React.FC = () => {
                 Manualen var i bruk i undervisningsøyemed helt frem til 1975.
                 </p>
 
-                {/* Mobil-bilde 2 */}
                 <HistoryImage 
                   className="lg:hidden my-8"
-                  aspectClass="aspect-[4/3]" 
                   src="/images/historie2.jpg" 
                   alt="Politi Ju Jitsu Trening" 
                 />
@@ -126,14 +124,12 @@ export const HistoryNorwayView: React.FC = () => {
             </div>
 
             {/* Bildefelt Desktop */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-64 items-center lg:items-stretch">
+            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-32 pt-3 items-center lg:items-stretch">
               <HistoryImage 
-                aspectClass="aspect-[1/1.414]" 
                 src="/images/historie1.png" 
                 alt="Haakon Schønning" 
               />
               <HistoryImage 
-                aspectClass="aspect-[5/4.2343]" 
                 src="/images/historie2.jpg" 
                 alt="Politi Ju Jitsu Trening" 
               />
@@ -166,15 +162,13 @@ export const HistoryNorwayView: React.FC = () => {
                 ut en lærebok om sin jiu- jitsu sammen med sin yngre bror Håkon Melberg. De første
                 organiserte tilfellene av instruksjon foregår så tidlig som 1940 i Halden, idet som het
                 Arbeidersamfunnets bryteklubb. Disse lokalene var ledig grunnet norsk idrettsboikott i
-                forhold til tyskerne. I 1943 flytter han til Oslo, og starter trening i 1949 i Meieribolagets gård
+                forhold til tyskerne. i 1943 flytter han til Oslo, og starter trening i 1949 i Meieribolagets gård
                 på Carl Berner i Oslo.
                 </p>
 
-                {/* Mobil-bilde */}
                 <HistoryImage 
                   className="lg:hidden my-8"
-                  aspectClass="aspect-square" 
-                  src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                  src="/images/historie4.jpg"
                   alt="Sam Melberg Arkiv" 
                 />
 
@@ -212,10 +206,9 @@ export const HistoryNorwayView: React.FC = () => {
             </div>
 
             {/* Bildefelt Desktop */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-32 items-center lg:items-stretch h-full justify-start">
+            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-32 pt-2 items-center lg:items-stretch h-full justify-start">
               <HistoryImage 
-                aspectClass="aspect-square" 
-                src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                src="/images/historie4.jpg"
                 alt="Sam Melberg Arkiv" 
               />
             </div>
@@ -256,11 +249,9 @@ export const HistoryNorwayView: React.FC = () => {
                 Durewalls filosofi.
                 </p>
 
-                {/* Mobil-bilde */}
                 <HistoryImage 
                   className="lg:hidden my-8"
-                  aspectClass="aspect-[1/1.414]" 
-                  src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=800" 
+                  src="/images/historie5.jpg"
                   alt="Kurt Durewall" 
                 />
 
@@ -313,10 +304,9 @@ export const HistoryNorwayView: React.FC = () => {
             </div>
 
             {/* Bildefelt Desktop */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-32 items-center lg:items-stretch h-full justify-start">
+            <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 mt-32 pt-3 items-center lg:items-stretch h-full justify-start">
               <HistoryImage 
-                aspectClass="aspect-[1/1.414]" 
-                src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=800" 
+                src="/images/historie5.jpg"
                 alt="Kurt Durewall" 
               />
             </div>
@@ -345,7 +335,7 @@ export const HistoryNorwayView: React.FC = () => {
                 følger Romerike jiu-jitsuklubb etter. De aller fleste resterende klubber trekker seg ut av NJF i
                 november 1983. Hovedgrunnen til dette er manglende tillitt til styre og dets driftsform.
                 I ettertid var det ingen tvil om at Løvstad var en stor organisator, markedsfører og pådriver.
-                Han satte ju jitsu klart og tydelig på kartet og var dyktig med tanke på å markedsføre og
+                He satte ju jitsu klart og tydelig på kartet og var dyktig med tanke på å markedsføre og
                 utvikle ju jitsu som et produkt i Norge. Han produserte ulike lærerhefter som ble
                 hyppig brukt i undervisningen. Imidlertid kom han på den tiden dessverre på kant med både
                 judo- og karatekretser grunnet hans kompromissløse stil. Dette medfører over en periode
@@ -355,11 +345,9 @@ export const HistoryNorwayView: React.FC = () => {
                 konflikthåndtering og voldshåndtering rettet mot utsatte yrkesgrupper.
                 </p>
 
-                {/* Mobil-bilde 1 */}
                 <HistoryImage 
                   className="lg:hidden my-8"
-                  aspectClass="aspect-[4/3]" 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800" 
+                  src="/images/historie6.jpg"
                   alt="Lærehefter" 
                 />
 
@@ -457,10 +445,8 @@ export const HistoryNorwayView: React.FC = () => {
                   kandidater til ulike dan grader.
                   Ju jitsu har hatt en noe begrenset utvikling de senere år. </p>
                   
-                  {/* Logo-bilde Mobil */}
                   <HistoryImage 
                     className="lg:hidden my-8"
-                    aspectClass="aspect-square p-8" 
                     src="/images/historie7.png" 
                     alt="Varemerke Logo" 
                   />
@@ -476,18 +462,14 @@ export const HistoryNorwayView: React.FC = () => {
 
             {/* Bildefelt Desktop */}
             <div className="hidden lg:flex lg:col-span-4 flex-col gap-16 items-center lg:items-stretch h-full justify-start">
-              {/* Lærehefter ved siden av organisering */}
               <HistoryImage 
                 className="mt-32"
-                aspectClass="aspect-[4/3]" 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800" 
+                src="/images/historie6.jpg"
                 alt="Lærehefter" 
               />
               
-              {/* Logo ved siden av dagens situasjon (Plassert lengre ned) */}
               <div className="mt-auto pb-48">
                 <HistoryImage 
-                  aspectClass="aspect-square p-8" 
                   src="/images/historie7.png" 
                   alt="Varemerke Logo" 
                 />

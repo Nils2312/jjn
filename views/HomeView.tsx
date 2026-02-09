@@ -41,7 +41,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       </section>
 
       {/* --- SECTION 1: OM OSS --- */}
-      <section className="relative py-24 md:py-48 border-y border-white/5 overflow-hidden animate-fade-in-up opacity-0 [animation-delay:750ms]">
+      <section className="relative py-24 md:py-48 border-y border-white/5 overflow-hidden animate-fade-in-up opacity-0 [animation-delay:750ms] bg-[#0c0c0c]">
         <div className="absolute inset-0 pointer-events-none opacity-5">
           <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 lg:px-24 flex justify-between">
             <div className="w-px h-full bg-white"></div>
@@ -53,13 +53,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center relative z-10">
             <div className="w-full mt-12 lg:mt-0">
-              <div className="aspect-[3/2] lg:aspect-[4/3] border border-white/10 overflow-hidden brightness-100 group transition-all duration-1000 w-full">
+              <div className="aspect-[3/2] lg:aspect-[4/3] border border-white/10 overflow-hidden brightness-100 group transition-all duration-1000 w-full relative">
                 <img 
                   src="/images/2.jpg" 
                   className="w-full h-full object-cover brightness-[0.7] hover:brightness-100 transition-all duration-300"
                   alt="Ju Jitsu Fokus"
                 />
-                <div className="absolute inset-0 bg-jjn-orange/5 mix-blend-overlay" />
+                {/* Overlay fjernet for å unngå oransje farge på mobil */}
               </div>
             </div>
             
@@ -67,7 +67,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               <div>
                 <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">Fellesskap / 和</span>
                 <h2 className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none max-w-2xl">
-                  STYRKE & <br/><span className="text-outline">TRADISJON</span>
+                  STYRKE & <br/><span className="text-outline italic">TRADISJON</span>
                 </h2>
               </div>
               
@@ -101,8 +101,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
-          <div className="mb-24">
+        <div className="max-w-[1600px] mx-auto relative z-10">
+          {/* Overskrift beholder padding for å matche guidene */}
+          <div className="px-6 md:px-12 lg:px-24 mb-24">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-end">
               <div className="lg:col-span-2">
                 <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">Fundamentet / 基</span>
@@ -111,40 +112,43 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </h2>
               </div>
               <div className="lg:col-span-1 pb-1">
-                <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-sm:max-w-xs">
+                <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed">
                   Vårt system sikrer progresjon ved å forene tradisjon med moderne metodikk. Treningssystemet er tredelt og omfatter:
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-1 border border-white/5">
-            {[
-              { num: "01", title: "Basis & Balanse", desc: "Grunnleggende teknikker, bevegelse og kroppsforståelse.", img: "/images/3.jpg" },
-              { num: "02", title: "Selvforsvar", desc: "Teknikker mot realistiske angrep og situasjoner.", img: "/images/4.jpg" },
-              { num: "03", title: "Anvendelse", desc: "Bruk av teknikker i realistiske og varierte scenarioer.", img: "/images/5.jpg" }
-            ].map((item, idx) => (
-              <div key={idx} className="group relative aspect-square md:aspect-[3/4] min-h-[400px] overflow-hidden bg-[#0c0c0c] p-8 md:p-10 lg:p-12 transition-all duration-500">
-                <div className="absolute inset-0 z-0 overflow-hidden">
-                  <img 
-                    src={item.img} 
-                    className="w-full h-full object-cover opacity-25 transition-transform duration-1000 group-hover:scale-110" 
-                    alt={item.title} 
-                  />
+          {/* Grid uten padding på mobil for å treffe guidene helt ut til kanten */}
+          <div className="px-6 md:px-12 lg:px-24 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-1 border border-white/10 w-full">
+              {[
+                { num: "01", title: "Basis & Balanse", desc: "Grunnleggende teknikker, bevegelse og kroppsforståelse.", img: "/images/3.jpg" },
+                { num: "02", title: "Selvforsvar", desc: "Teknikker mot realistiske angrep og situasjoner.", img: "/images/4.jpg" },
+                { num: "03", title: "Anvendelse", desc: "Bruk av teknikker i realistiske og varierte scenarioer.", img: "/images/5.jpg" }
+              ].map((item, idx) => (
+                <div key={idx} className="group relative aspect-square md:aspect-[3/4] min-h-[420px] overflow-hidden bg-[#0c0c0c] px-6 py-12 md:p-10 lg:p-12 transition-all duration-500 border-b md:border-b-0 border-white/5 last:border-b-0 w-full">
+                  <div className="absolute inset-0 z-0 overflow-hidden">
+                    <img 
+                      src={item.img} 
+                      className="w-full h-full object-cover opacity-25 transition-transform duration-1000 group-hover:scale-110" 
+                      alt={item.title} 
+                    />
+                  </div>
+                  <div className="relative z-10 h-full flex flex-col justify-end space-y-4">
+                    <span className="text-jjn-orange font-black text-3xl sm:text-4xl opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+                      {item.num}
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter group-hover:text-jjn-orange transition-colors duration-500 leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-100 text-xs md:text-sm font-light leading-relaxed max-w-md uppercase tracking-widest">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="relative z-10 h-full flex flex-col justify-end space-y-4">
-                  <span className="text-jjn-orange font-black text-3xl sm:text-4xl opacity-50 group-hover:opacity-100 transition-opacity duration-500">
-                    {item.num}
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tighter group-hover:text-jjn-orange transition-colors duration-500 leading-none">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-100 text-xs md:text-sm font-light leading-relaxed max-w-md uppercase tracking-widest">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -201,8 +205,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
           <div className="max-w-4xl mb-12">
             <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-4 block">Progresjon / 道</span>
-            <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
-              PENSUM & <br/><span className="text-outline">GRADERINGER</span>
+            <h2 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none">
+              PENSUM <br/><span className="text-outline">& GRADERINGER</span>
             </h2>
           </div>
 

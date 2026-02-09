@@ -96,7 +96,7 @@ export const MeaningOfJuJitsuView: React.FC = () => {
                   </li>
                 </ul>
 
-                <p className="text-white font-medium text-xl md:text-2xl pt-4">
+                <p className="text-white font-medium pt-4">
                   Sammen utgjør <span className="font-bold">柔術</span> ju jutsu, ofte oversatt som <span className="italic">«myk teknikk»</span>. Ordet betegner både teknikk og prinsippet om å bruke fleksibilitet i kamp, snarere enn ren kraft.
                 </p>
 
@@ -135,10 +135,10 @@ export const MeaningOfJuJitsuView: React.FC = () => {
             </div>
 
             {/* Kanji Kolonne (4 av 12) - Vertikal tekst */}
-            <div className="lg:col-span-4 order-1 lg:order-2 sticky top-40 flex flex-col items-center justify-start py-12 lg:py-0">
-               <div className="flex flex-col items-center gap-12 lg:gap-20 opacity-5 select-none pointer-events-none group-hover:opacity-10 transition-opacity">
-                  <span className="text-[18vw] lg:text-[12rem] font-black text-white leading-none">柔</span>
-                  <span className="text-[18vw] lg:text-[12rem] font-black text-white leading-none">術</span>
+            <div className="lg:col-span-4 order-1 lg:order-2 sticky top-40 flex flex-col items-centerjustify-start py-12 lg:py-0">
+               <div className="flex flex-col items-center gap-12 lg:gap-20 opacity-10 select-none pointer-events-none group-hover:opacity-20 transition-opacity">
+                  <span className="text-[20vw] lg:text-[12rem] font-black text-white leading-none">柔</span>
+                  <span className="text-[20vw] lg:text-[12rem] font-black text-white leading-none">術</span>
                </div>
             </div>
 

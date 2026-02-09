@@ -19,10 +19,10 @@ export const CurriculumKidsView: React.FC = () => {
   // Plassholder-bilder for PDF-forsider (fargerike barnepensum-bilder)
   const getPlaceholderImage = (idx: number) => {
     const images = [
-      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1517438476312-10d79c077509?q=80&w=600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600&auto=format&fit=crop",
+      "/images/barn_pdf1.png",
+      "/images/barn_pdf2.png",
+      "/images/barn_pdf3.png",
+      "/images/barn_pdf4.png",
     ];
     return images[idx % images.length];
   };
@@ -41,7 +41,7 @@ export const CurriculumKidsView: React.FC = () => {
         {/* --- HERO --- */}
         <header className="relative pt-48 pb-20 border-b border-white/5 z-10 bg-[#0c0c0c]">
           <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-24">
-            <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">Junior / 5-12 År</span>
+            <span className="text-jjn-orange font-black tracking-[0.6em] uppercase text-[10px] mb-6 block animate-slide-in-left opacity-0">Junior / 8-16 År</span>
             <h1 className="text-[8vw] 2xl:text-[120px] font-black uppercase text-white leading-none tracking-tighter whitespace-nowrap animate-slide-in-bottom opacity-0 [animation-delay:200ms]">
               PENSUM FOR <br/><span className="text-outline">BARN & UNGE</span>
             </h1>
@@ -72,7 +72,7 @@ export const CurriculumKidsView: React.FC = () => {
                   {/* Øverste del med bilde og tekst */}
                   <div className="p-8 md:p-12 pb-6 flex flex-col">
                     {/* PDF Cover Part - A4 Aspect Ratio */}
-                    <div className="relative aspect-[1/1.414] bg-[#1a1a1a] border border-white/10 overflow-hidden shadow-2xl transition-all duration-500 group-hover:border-white/20 mb-8">
+                    <div className="relative aspect-[1/1.414] bg-[#1a1a1a] border border-white/10 overflow-hidden transition-all duration-500 group-hover:border-white/20 mb-8">
                       <img 
                         src={getPlaceholderImage(idx)} 
                         alt={item.label}

@@ -68,7 +68,7 @@ export const Curriculum5KyuView: React.FC = () => {
                 <div className="pt-6">
                   <button 
                     onClick={() => alert("Laster ned PDF...")}
-                    className="group flex items-center gap-10 py-6 px-10 border-[1px] border-white/10 bg-transparent hover:border-jjn-orange transition-all duration-300 outline-none"
+                    className="group flex items-center gap-9 py-5 px-8 border-[1px] border-white/10 bg-transparent hover:border-jjn-orange transition-all duration-300 outline-none"
                   >
                     <div className="flex flex-col text-left">
                       <span className="text-gray-500 font-black uppercase text-[10px] tracking-[0.3em] mb-1 group-hover:text-jjn-orange/60 transition-colors">5_Kyu_Pensum_2021.pdf</span>
@@ -82,25 +82,25 @@ export const Curriculum5KyuView: React.FC = () => {
 
             {/* Bildefelt Desktop (4 av 12 kolonner) */}
             <div className="hidden lg:block lg:col-span-4 h-full pl-0">
-              <div className="w-full aspect-[1/1.414] border-y border-r border-white/10 relative overflow-hidden shadow-2xl bg-[#1a1a1a]">
+              <div className="w-full border-white/10 relative overflow-hidden bg-[#1a1a1a]">
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center opacity-30">
                   <FileText size={80} strokeWidth={1} className="text-white mb-4" />
                   <span className="text-white font-black uppercase tracking-[0.4em] text-[10px]">Pensumkrav</span>
                 </div>
                 <img 
-                  src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                  src="/images/voksen_pdf2.png" 
                   alt="Pensum Dokument" 
-                  className="w-full h-full object-cover grayscale brightness-50 contrast-125 hover:brightness-75 transition-all duration-700"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
 
             {/* Mobil-bilde */}
-            <div className="lg:hidden w-full aspect-[1/1.414] border border-white/10 relative overflow-hidden my-12 shadow-2xl bg-[#1a1a1a]">
+            <div className="lg:hidden w-full aspect-[1/1.414] border border-white/10 relative overflow-hidden my-12 bg-[#1a1a1a]">
               <img 
-                src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" 
+                src="/images/voksen_pdf2.png"
                 alt="Pensum Mobil" 
-                className="w-full h-full object-cover grayscale brightness-50 contrast-125"
+                className="w-full h-full object-cover"
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export const Curriculum5KyuView: React.FC = () => {
               <ul className="list-none space-y-3 pl-0">
                 {["Stående (rei).", "Klarposisjon (yoi).", "Guard posisjon (kamai)."].map((item, i) => (
                   <li key={i} className="flex items-center gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0"></div> {item}
                   </li>
                 ))}
               </ul>
@@ -136,8 +136,8 @@ export const Curriculum5KyuView: React.FC = () => {
               </div>
             </div>
 
-            {/* MELLOM-OVERSKRIFT FRA PDF */}
-            <div>
+            {/* MELLOM-OVERSKRIFT FRA PDF - Økt avstand her */}
+            <div className="pt-24 md:pt-12">
               <h2 className="text-jjn-orange font-black text-3xl uppercase tracking-tighter">Forsvar mot ulike angrepsformer</h2>
             </div>
 
@@ -151,7 +151,7 @@ export const Curriculum5KyuView: React.FC = () => {
                   "Ryggfall og sideveis fall (ushiro og yoko ukemi)."
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0"></div> {item}
                   </li>
                 ))}
               </ul>
@@ -169,7 +169,7 @@ export const Curriculum5KyuView: React.FC = () => {
                   "Målet må være å få kontroll og komme deg opp i guard. Teknisk oppgang (tachi agari), blir derfor en viktig teknikk i denne sammenheng."
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
                   </li>
                 ))}
               </ul>
@@ -191,14 +191,14 @@ export const Curriculum5KyuView: React.FC = () => {
                   "Kontrollgrep: ude hishigi hiza gatame i stående posisjon. Løft angriper opp på siden, ta et steg over og lås armen."
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* PRAKTISK VISNING --- */}
-            <h2 className="text-jjn-orange font-black text-3xl uppercase tracking-tighter">Praktisk visning og gjennomføring av en test</h2>
+            {/* PRAKTISK VISNING --- Økt avstand her */}
+            <h2 className="text-jjn-orange font-black text-3xl uppercase tracking-tighter pt-24 md:pt-12">Praktisk visning og gjennomføring av en test</h2>
 
               
               <p className="text-gray-400 text-lg font-light leading-relaxed max-w-2xl">
@@ -217,7 +217,7 @@ export const Curriculum5KyuView: React.FC = () => {
                   "Angriper vil deretter komme på deg igjen, og angripe deg med høyre og venstre slag. Du gjør forsvaret, kaster og viser kontrollgrep."
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
                   </li>
                 ))}
               </ul>
@@ -231,7 +231,7 @@ export const Curriculum5KyuView: React.FC = () => {
                   "Du sitter i guard. Angriper holder pads (stor pute) og beveger seg rundt deg. I det angriper er nære deg viser du ulike slag og spark teknikker. Når du føler at du har riktig avstand kommer du deg opp i guard, via tachi agari."
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-5 text-white font-bold text-xl tracking-tight">
-                    <div className="w-2 h-2 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
+                    <div className="w-1.5 h-1.5 bg-jjn-orange shrink-0 mt-[10px]"></div> {item}
                   </li>
                 ))}
               </ul>

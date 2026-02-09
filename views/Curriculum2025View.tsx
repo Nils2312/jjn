@@ -114,7 +114,7 @@ export const Curriculum2025View: React.FC = () => {
               </div>
 
               <div className="w-full">
-                <div className="aspect-[3/4] lg:aspect-[4/5] border border-white/10 relative overflow-hidden group shadow-2xl w-full max-w-md mx-auto bg-[#1a1a1a]">
+                <div className="aspect-[3/4] lg:aspect-[4/5] border border-white/10 relative overflow-hidden group w-full max-w-md mx-auto bg-[#1a1a1a]">
                    <div className="absolute inset-0 flex flex-col items-center justify-center p-12 text-center opacity-40 group-hover:opacity-100 transition-opacity">
                       <FileText size={100} strokeWidth={1} className="text-white mb-6" />
                       <span className="text-white font-black uppercase tracking-[0.5em] text-xs">Pensumkrav 2025</span>
